@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}{{ disease }} Risk Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Risk Score Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h2 class="mb-0">
+                    <i class="fas fa-chart-pie"></i> {{ disease }} Risk Assessment Result
+                </h2>
+            </div>
+            <div class="card-body p-4">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center mb-4 mb-md-0">
+                        <h3 class="mb-3">Risk Probability</h3>
+                        <div class="position-relative d-inline-block">
+                            <canvas id="riskGauge" width="250" height="250"></canvas>
+                            <div class="position-absolute top-50 start-50 translate-middle text-center">
+                                <h1 class="display-3 fw-bold mb-0">{{ "%.1f"|format(result.probability) }}%</h1>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-center mb-4">
+                            <h3>Risk Level</h3>
+                            <span class="risk-badge badge bg-{{ result.risk_class }}">
+                                {{ result.risk_level }}
+                            </span>
+                        </div>
+                        
+                        <div class="progress mb-3" style="height: 30px;">
+                            <div class="progress-bar bg-{{ result.risk_class }}" 
+                                 role="progressbar" 
+                                 style="width: {{ result.probability }}%"
+                                 aria-valuenow="{{ result.probability }}" 
+                                 aria-valuemin="0" 
+                                 aria-valuemax="100">
+                                {{ "%.1f"|format(result.probability) }}%
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-{{ result.risk_class }} alert-custom">
+                            {% if result.risk_level == 'High Risk' %}
+                                <i class="fas fa-exclamation-circle"></i>
+                                <strong>High Risk Detected!</strong> Immediate medical consultation recommended.
+                            {% elif result.risk_level == 'Moderate Risk' %}
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <strong>Moderate Risk.</strong> Schedule a medical checkup within 2 weeks.
+                            {% else %}
+                                <i class="fas fa-check-circle"></i>
+                                <strong>Low Risk.</strong> Continue healthy lifestyle and annual screening.
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="fas fa-clipboard-list"></i> Personalized Recommendations
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    {% for recommendation in result.recommendations %}
+                    <div class="list-group-item d-flex align-items-start">
+                        <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                        <span>{{ recommendation }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Factors Breakdown -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="fas fa-chart-bar"></i> Your Health Parameters
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    {% for key, value in result.features.items() %}
+                    <div class="col-md-4 col-sm-6">
+                        <div class="p-3 bg-light rounded">
+                            <small class="text-muted text-uppercase">{{ key.replace('_', ' ') }}</small>
+                            <h5 class="mb-0 mt-1">{{ value }}</h5>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="mb-4">What would you like to do next?</h5>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <a href="/" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-home"></i> Back to Home
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <button onclick="window.print()" class="btn btn-outline-secondary w-100">
+                            <i class="fas fa-print"></i> Print Report
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button onclick="window.history.back()" class="btn btn-outline-info w-100">
+                            <i class="fas fa-redo"></i> New Assessment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Medical Disclaimer -->
+        <div class="alert alert-warning mt-4">
+            <h5><i class="fas fa-exclamation-triangle"></i> Important Medical Disclaimer</h5>
+            <p class="mb-0">
+                This risk assessment is generated by machine learning models for educational and preliminary screening purposes only. 
+                It is <strong>NOT</strong> a medical diagnosis and should not replace professional medical advice. 
+                Always consult qualified healthcare providers for medical decisions. This tool is not FDA-approved or clinically validated.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Create risk gauge chart
+    const ctx = document.getElementById('riskGauge').getContext('2d');
+    const probability = {{ result.probability }};
+    
+    // Determine color based on risk level
+    let gaugeColor;
+    if (probability >= 70) {
+        gaugeColor = '#ef4444'; // danger
+    } else if (probability >= 40) {
+        gaugeColor = '#f59e0b'; // warning
+    } else {
+        gaugeColor = '#10b981'; // success
+    }
+    
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            datasets: [{
+                data: [probability, 100 - probability],
+                backgroundColor: [gaugeColor, '#e5e7eb'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            circumference: 180,
+            rotation: 270,
+            cutout: '75%',
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    enabled: false
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

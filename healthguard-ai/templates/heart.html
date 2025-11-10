@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Heart Disease Risk Assessment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="mb-0">
+                    <i class="fas fa-heart"></i> Heart Disease Risk Assessment
+                </h2>
+                <p class="mb-0 mt-2 opacity-75">Enter your cardiovascular health parameters</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="/predict/heart" id="heartForm">
+                    <div class="row g-3">
+                        <!-- Age -->
+                        <div class="col-md-6">
+                            <label for="age" class="form-label">
+                                <i class="fas fa-calendar"></i> Age (years)
+                            </label>
+                            <input type="number" class="form-control" id="age" name="age" 
+                                   min="18" max="120" value="55" required>
+                        </div>
+
+                        <!-- Sex -->
+                        <div class="col-md-6">
+                            <label for="sex" class="form-label">
+                                <i class="fas fa-venus-mars"></i> Sex
+                            </label>
+                            <select class="form-select" id="sex" name="sex" required>
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+
+                        <!-- Chest Pain Type -->
+                        <div class="col-md-6">
+                            <label for="chest_pain" class="form-label">
+                                <i class="fas fa-lungs"></i> Chest Pain Type
+                            </label>
+                            <select class="form-select" id="chest_pain" name="chest_pain" required>
+                                <option value="0">Typical Angina</option>
+                                <option value="1">Atypical Angina</option>
+                                <option value="2">Non-Anginal Pain</option>
+                                <option value="3">Asymptomatic</option>
+                            </select>
+                        </div>
+
+                        <!-- Blood Pressure -->
+                        <div class="col-md-6">
+                            <label for="blood_pressure" class="form-label">
+                                <i class="fas fa-heartbeat"></i> Resting Blood Pressure (mm Hg)
+                            </label>
+                            <input type="number" class="form-control" id="blood_pressure" name="blood_pressure" 
+                                   min="80" max="200" value="132" required>
+                            <small class="text-muted">Normal: 90-120</small>
+                        </div>
+
+                        <!-- Cholesterol -->
+                        <div class="col-md-6">
+                            <label for="cholesterol" class="form-label">
+                                <i class="fas fa-vial"></i> Cholesterol (mg/dL)
+                            </label>
+                            <input type="number" class="form-control" id="cholesterol" name="cholesterol" 
+                                   min="100" max="600" value="246" required>
+                            <small class="text-muted">Normal: <200, High: >240</small>
+                        </div>
+
+                        <!-- Fasting Blood Sugar -->
+                        <div class="col-md-6">
+                            <label for="fasting_bs" class="form-label">
+                                <i class="fas fa-tint"></i> Fasting Blood Sugar > 120 mg/dL
+                            </label>
+                            <select class="form-select" id="fasting_bs" name="fasting_bs" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <!-- Resting ECG -->
+                        <div class="col-md-6">
+                            <label for="resting_ecg" class="form-label">
+                                <i class="fas fa-wave-square"></i> Resting ECG Results
+                            </label>
+                            <select class="form-select" id="resting_ecg" name="resting_ecg" required>
+                                <option value="0">Normal</option>
+                                <option value="1">ST-T Wave Abnormality</option>
+                                <option value="2">Left Ventricular Hypertrophy</option>
+                            </select>
+                        </div>
+
+                        <!-- Max Heart Rate -->
+                        <div class="col-md-6">
+                            <label for="max_hr" class="form-label">
+                                <i class="fas fa-heart-pulse"></i> Maximum Heart Rate
+                            </label>
+                            <input type="number" class="form-control" id="max_hr" name="max_hr" 
+                                   min="60" max="220" value="150" required>
+                            <small class="text-muted">Achieved during exercise</small>
+                        </div>
+
+                        <!-- Exercise Induced Angina -->
+                        <div class="col-md-6">
+                            <label for="exercise_angina" class="form-label">
+                                <i class="fas fa-running"></i> Exercise Induced Angina
+                            </label>
+                            <select class="form-select" id="exercise_angina" name="exercise_angina" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <!-- Oldpeak -->
+                        <div class="col-md-6">
+                            <label for="oldpeak" class="form-label">
+                                <i class="fas fa-chart-line"></i> ST Depression (Oldpeak)
+                            </label>
+                            <input type="number" class="form-control" id="oldpeak" name="oldpeak" 
+                                   min="0" max="10" step="0.1" value="0" required>
+                            <small class="text-muted">Exercise vs rest</small>
+                        </div>
+
+                        <!-- ST Slope -->
+                        <div class="col-md-6">
+                            <label for="st_slope" class="form-label">
+                                <i class="fas fa-chart-area"></i> ST Segment Slope
+                            </label>
+                            <select class="form-select" id="st_slope" name="st_slope" required>
+                                <option value="0">Upsloping</option>
+                                <option value="1">Flat</option>
+                                <option value="2">Downsloping</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning alert-custom mt-4">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Note:</strong> This assessment is for preliminary screening only. 
+                        Consult a cardiologist for accurate diagnosis.
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calculator"></i> Calculate Risk
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Information Card -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5><i class="fas fa-info-circle text-info"></i> About Heart Disease Risk Factors</h5>
+                <ul class="mb-0">
+                    <li><strong>Age & Sex:</strong> Risk increases with age, males at higher risk</li>
+                    <li><strong>Cholesterol:</strong> High LDL cholesterol damages arteries</li>
+                    <li><strong>Blood Pressure:</strong> Hypertension strains the heart</li>
+                    <li><strong>Chest Pain:</strong> Type and frequency indicate severity</li>
+                    <li><strong>ECG Abnormalities:</strong> Indicate electrical heart problems</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('heartForm').addEventListener('submit', function(e) {
+        const btn = this.querySelector('button[type="submit"]');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating...';
+        btn.disabled = true;
+    });
+</script>
+{% endblock %}

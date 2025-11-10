@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Stroke Risk Assessment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="mb-0">
+                    <i class="fas fa-brain"></i> Stroke Risk Assessment
+                </h2>
+                <p class="mb-0 mt-2 opacity-75">Enter your health and lifestyle parameters</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="/predict/stroke" id="strokeForm">
+                    <div class="row g-3">
+                        <!-- Age -->
+                        <div class="col-md-6">
+                            <label for="age" class="form-label">
+                                <i class="fas fa-calendar"></i> Age (years)
+                            </label>
+                            <input type="number" class="form-control" id="age" name="age" 
+                                   min="18" max="120" value="60" required>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="col-md-6">
+                            <label for="gender" class="form-label">
+                                <i class="fas fa-venus-mars"></i> Gender
+                            </label>
+                            <select class="form-select" id="gender" name="gender" required>
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+
+                        <!-- Hypertension -->
+                        <div class="col-md-6">
+                            <label for="hypertension" class="form-label">
+                                <i class="fas fa-heartbeat"></i> Hypertension
+                            </label>
+                            <select class="form-select" id="hypertension" name="hypertension" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <!-- Heart Disease -->
+                        <div class="col-md-6">
+                            <label for="heart_disease" class="form-label">
+                                <i class="fas fa-heart"></i> Heart Disease
+                            </label>
+                            <select class="form-select" id="heart_disease" name="heart_disease" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <!-- Ever Married -->
+                        <div class="col-md-6">
+                            <label for="ever_married" class="form-label">
+                                <i class="fas fa-ring"></i> Ever Married
+                            </label>
+                            <select class="form-select" id="ever_married" name="ever_married" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <!-- Work Type -->
+                        <div class="col-md-6">
+                            <label for="work_type" class="form-label">
+                                <i class="fas fa-briefcase"></i> Work Type
+                            </label>
+                            <select class="form-select" id="work_type" name="work_type" required>
+                                <option value="0">Children</option>
+                                <option value="1">Government Job</option>
+                                <option value="2">Never Worked</option>
+                                <option value="3">Private</option>
+                                <option value="4">Self-employed</option>
+                            </select>
+                        </div>
+
+                        <!-- Residence Type -->
+                        <div class="col-md-6">
+                            <label for="residence_type" class="form-label">
+                                <i class="fas fa-home"></i> Residence Type
+                            </label>
+                            <select class="form-select" id="residence_type" name="residence_type" required>
+                                <option value="0">Rural</option>
+                                <option value="1">Urban</option>
+                            </select>
+                        </div>
+
+                        <!-- Average Glucose Level -->
+                        <div class="col-md-6">
+                            <label for="avg_glucose" class="form-label">
+                                <i class="fas fa-tint"></i> Average Glucose Level (mg/dL)
+                            </label>
+                            <input type="number" class="form-control" id="avg_glucose" name="avg_glucose" 
+                                   min="50" max="300" step="0.1" value="106" required>
+                            <small class="text-muted">Normal: 70-100 (fasting)</small>
+                        </div>
+
+                        <!-- BMI -->
+                        <div class="col-md-6">
+                            <label for="bmi" class="form-label">
+                                <i class="fas fa-weight"></i> BMI (kg/m²)
+                            </label>
+                            <input type="number" class="form-control" id="bmi" name="bmi" 
+                                   min="10" max="70" step="0.1" value="28.9" required>
+                            <small class="text-muted">Normal: 18.5-24.9</small>
+                        </div>
+
+                        <!-- Smoking Status -->
+                        <div class="col-md-6">
+                            <label for="smoking_status" class="form-label">
+                                <i class="fas fa-smoking"></i> Smoking Status
+                            </label>
+                            <select class="form-select" id="smoking_status" name="smoking_status" required>
+                                <option value="0">Unknown</option>
+                                <option value="1">Never Smoked</option>
+                                <option value="2">Formerly Smoked</option>
+                                <option value="3">Smokes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning alert-custom mt-4">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Note:</strong> This assessment is for preliminary screening only. 
+                        Consult a neurologist for accurate diagnosis.
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calculator"></i> Calculate Risk
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Information Card -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5><i class="fas fa-info-circle text-info"></i> About Stroke Risk Factors</h5>
+                <ul class="mb-0">
+                    <li><strong>Age:</strong> Risk doubles every decade after age 55</li>
+                    <li><strong>Hypertension:</strong> Leading controllable risk factor</li>
+                    <li><strong>Heart Disease:</strong> Increases stroke risk 2-4x</li>
+                    <li><strong>Glucose:</strong> Diabetes damages blood vessels</li>
+                    <li><strong>Smoking:</strong> Doubles stroke risk</li>
+                    <li><strong>BMI:</strong> Obesity contributes to multiple risk factors</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('strokeForm').addEventListener('submit', function(e) {
+        const btn = this.querySelector('button[type="submit"]');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating...';
+        btn.disabled = true;
+    });
+</script>
+{% endblock %}
