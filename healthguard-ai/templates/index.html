@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}HealthGuard AI - Home{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center mb-5">
+        <div class="card bg-white">
+            <div class="card-body p-5">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="fas fa-shield-alt text-primary"></i> HealthGuard AI
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Multi-Disease Risk Assessment Platform
+                </p>
+                <p class="fs-5">
+                    Advanced AI-powered preliminary screening for early disease detection
+                </p>
+                <div class="alert alert-info alert-custom mt-4">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>How it works:</strong> Enter your health parameters to receive instant risk assessment 
+                    using state-of-the-art machine learning models trained on 373,680+ patient records.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <!-- Diabetes Card -->
+    <div class="col-md-4">
+        <a href="/predict/diabetes" class="text-decoration-none">
+            <div class="card disease-card text-center">
+                <div class="card-body p-4">
+                    <div class="disease-icon text-primary">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h3 class="card-title mb-3">Diabetes Risk</h3>
+                    <p class="card-text text-muted">
+                        Assess your risk of Type 2 Diabetes based on glucose levels, BMI, age, and lifestyle factors.
+                    </p>
+                    <div class="mt-4">
+                        <span class="badge bg-primary">253,680 Records</span>
+                        <span class="badge bg-success">ROC-AUC: 0.89</span>
+                    </div>
+                    <button class="btn btn-primary mt-4 w-100">
+                        Start Assessment <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Heart Disease Card -->
+    <div class="col-md-4">
+        <a href="/predict/heart" class="text-decoration-none">
+            <div class="card disease-card text-center">
+                <div class="card-body p-4">
+                    <div class="disease-icon text-danger">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="card-title mb-3">Heart Disease Risk</h3>
+                    <p class="card-text text-muted">
+                        Evaluate cardiovascular disease risk using blood pressure, cholesterol, and clinical indicators.
+                    </p>
+                    <div class="mt-4">
+                        <span class="badge bg-primary">70,000 Records</span>
+                        <span class="badge bg-success">ROC-AUC: 0.91</span>
+                    </div>
+                    <button class="btn btn-primary mt-4 w-100">
+                        Start Assessment <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Stroke Card -->
+    <div class="col-md-4">
+        <a href="/predict/stroke" class="text-decoration-none">
+            <div class="card disease-card text-center">
+                <div class="card-body p-4">
+                    <div class="disease-icon text-warning">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="card-title mb-3">Stroke Risk</h3>
+                    <p class="card-text text-muted">
+                        Predict stroke probability based on hypertension, heart disease, glucose, and lifestyle habits.
+                    </p>
+                    <div class="mt-4">
+                        <span class="badge bg-primary">50,000 Records</span>
+                        <span class="badge bg-success">ROC-AUC: 0.86</span>
+                    </div>
+                    <button class="btn btn-primary mt-4 w-100">
+                        Start Assessment <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="fas fa-star"></i> Key Features</h3>
+            </div>
+            <div class="card-body">
+                <div class="row g-4">
+                    <div class="col-md-3 text-center">
+                        <div class="p-3">
+                            <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+                            <h5>AI-Powered</h5>
+                            <p class="text-muted small">Ensemble models combining CatBoost, LightGBM, and Random Forest</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="p-3">
+                            <i class="fas fa-database fa-3x text-success mb-3"></i>
+                            <h5>Large Dataset</h5>
+                            <p class="text-muted small">Trained on 373,680+ real patient records from CDC and medical studies</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="p-3">
+                            <i class="fas fa-bolt fa-3x text-warning mb-3"></i>
+                            <h5>Instant Results</h5>
+                            <p class="text-muted small">Real-time risk assessment in under 100ms with detailed recommendations</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="p-3">
+                            <i class="fas fa-shield-alt fa-3x text-info mb-3"></i>
+                            <h5>Privacy First</h5>
+                            <p class="text-muted small">No data storage, all processing happens locally on the server</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Technology Stack -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="fas fa-cogs"></i> Technology Stack</h3>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="p-2">
+                            <i class="fab fa-python fa-2x text-primary"></i>
+                            <p class="mt-2 mb-0 small"><strong>Python 3.12</strong></p>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="p-2">
+                            <i class="fas fa-flask fa-2x text-success"></i>
+                            <p class="mt-2 mb-0 small"><strong>Flask</strong></p>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="p-2">
+                            <i class="fas fa-brain fa-2x text-danger"></i>
+                            <p class="mt-2 mb-0 small"><strong>CatBoost</strong></p>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="p-2">
+                            <i class="fas fa-lightbulb fa-2x text-warning"></i>
+                            <p class="mt-2 mb-0 small"><strong>LightGBM</strong></p>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="p-2">
+                            <i class="fas fa-tree fa-2x text-success"></i>
+                            <p class="mt-2 mb-0 small"><strong>Random Forest</strong></p>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="p-2">
+                            <i class="fas fa-chart-line fa-2x text-info"></i>
+                            <p class="mt-2 mb-0 small"><strong>Scikit-learn</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Diabetes Risk Assessment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="mb-0">
+                    <i class="fas fa-syringe"></i> Diabetes Risk Assessment
+                </h2>
+                <p class="mb-0 mt-2 opacity-75">Enter your health parameters for risk evaluation</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="/predict/diabetes" id="diabetesForm">
+                    <div class="row g-3">
+                        <!-- Age -->
+                        <div class="col-md-6">
+                            <label for="age" class="form-label">
+                                <i class="fas fa-calendar"></i> Age (years)
+                            </label>
+                            <input type="number" class="form-control" id="age" name="age" 
+                                   min="18" max="120" value="45" required>
+                            <small class="text-muted">Typical range: 21-81</small>
+                        </div>
+
+                        <!-- BMI -->
+                        <div class="col-md-6">
+                            <label for="bmi" class="form-label">
+                                <i class="fas fa-weight"></i> BMI (kg/m²)
+                            </label>
+                            <input type="number" class="form-control" id="bmi" name="bmi" 
+                                   min="10" max="70" step="0.1" value="28.5" required>
+                            <small class="text-muted">Normal: 18.5-24.9, Overweight: 25-29.9</small>
+                        </div>
+
+                        <!-- Glucose -->
+                        <div class="col-md-6">
+                            <label for="glucose" class="form-label">
+                                <i class="fas fa-tint"></i> Glucose Level (mg/dL)
+                            </label>
+                            <input type="number" class="form-control" id="glucose" name="glucose" 
+                                   min="0" max="300" value="120" required>
+                            <small class="text-muted">Normal: 70-100 (fasting), Pre-diabetes: 100-125</small>
+                        </div>
+
+                        <!-- Blood Pressure -->
+                        <div class="col-md-6">
+                            <label for="blood_pressure" class="form-label">
+                                <i class="fas fa-heartbeat"></i> Blood Pressure (mm Hg)
+                            </label>
+                            <input type="number" class="form-control" id="blood_pressure" name="blood_pressure" 
+                                   min="0" max="200" value="72" required>
+                            <small class="text-muted">Normal: 60-80 (diastolic)</small>
+                        </div>
+
+                        <!-- Insulin -->
+                        <div class="col-md-6">
+                            <label for="insulin" class="form-label">
+                                <i class="fas fa-syringe"></i> Insulin Level (μU/mL)
+                            </label>
+                            <input type="number" class="form-control" id="insulin" name="insulin" 
+                                   min="0" max="900" value="80" required>
+                            <small class="text-muted">Normal: 16-166 (fasting)</small>
+                        </div>
+
+                        <!-- Diabetes Pedigree Function -->
+                        <div class="col-md-6">
+                            <label for="diabetes_pedigree" class="form-label">
+                                <i class="fas fa-dna"></i> Family History Score
+                            </label>
+                            <input type="number" class="form-control" id="diabetes_pedigree" name="diabetes_pedigree" 
+                                   min="0" max="3" step="0.01" value="0.5" required>
+                            <small class="text-muted">0.0-3.0 (higher = stronger family history)</small>
+                        </div>
+
+                        <!-- Pregnancies -->
+                        <div class="col-md-6">
+                            <label for="pregnancies" class="form-label">
+                                <i class="fas fa-baby"></i> Number of Pregnancies
+                            </label>
+                            <input type="number" class="form-control" id="pregnancies" name="pregnancies" 
+                                   min="0" max="20" value="0" required>
+                            <small class="text-muted">Enter 0 if not applicable</small>
+                        </div>
+
+                        <!-- Skin Thickness -->
+                        <div class="col-md-6">
+                            <label for="skin_thickness" class="form-label">
+                                <i class="fas fa-ruler"></i> Skin Thickness (mm)
+                            </label>
+                            <input type="number" class="form-control" id="skin_thickness" name="skin_thickness" 
+                                   min="0" max="100" value="29" required>
+                            <small class="text-muted">Triceps skin fold thickness</small>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning alert-custom mt-4">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Note:</strong> This assessment is for preliminary screening only. 
+                        Consult a healthcare provider for accurate diagnosis.
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calculator"></i> Calculate Risk
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Information Card -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5><i class="fas fa-info-circle text-info"></i> About Diabetes Risk Factors</h5>
+                <ul class="mb-0">
+                    <li><strong>Glucose:</strong> High blood sugar is the primary indicator of diabetes</li>
+                    <li><strong>BMI:</strong> Obesity significantly increases diabetes risk</li>
+                    <li><strong>Age:</strong> Risk increases after age 45</li>
+                    <li><strong>Family History:</strong> Genetic predisposition plays a major role</li>
+                    <li><strong>Blood Pressure:</strong> Hypertension often accompanies diabetes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('diabetesForm').addEventListener('submit', function(e) {
+        // Show loading state
+        const btn = this.querySelector('button[type="submit"]');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating...';
+        btn.disabled = true;
+    });
+</script>
+{% endblock %}
